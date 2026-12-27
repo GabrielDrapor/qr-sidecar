@@ -1,6 +1,8 @@
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
 import QRCode from 'qrcode';
+import { PNG } from 'pngjs';
+import jsQR from 'jsqr';
 import { launch, inspect, eventually, overlaps } from './browser.mjs';
 
 const A = 'https://files.example.test/s/example?pwd=abc1&view=grid#full';
@@ -58,6 +60,43 @@ test('visible image → one real link, safe new tab and exact copy argument', as
     assert.equal(tab.url(), A);
     assert.equal(await tab.evaluate(() => !!window.opener), false);
   } finally { await tab.close(); }
+});
+
+test('a viewport result and an automatic match on a code with a wide margin share one card', async t => {
+  const qr = await QRCode.toDataURL(A, { margin: 7, scale: 8 });
+  const { page, ui } = await fixture(t, '<img src="' + qr + '">');
+  const [automatic] = await ui.waitForLinks([A]);
+  const frame = PNG.sync.read(await page.screenshot({ scale: 'css' }));
+  const code = jsQR(new Uint8ClampedArray(frame.data), frame.width, frame.height);
+  assert.equal(code?.data, A);
+  const { topLeftCorner: tl, bottomRightCorner: br } = code.location;
+  const hit = { url: code.data, x: tl.x / frame.width, y: tl.y / frame.height,
+    width: (br.x - tl.x) / frame.width, height: (br.y - tl.y) / frame.height };
+  // Exercise the real worker-to-document path with test pixels. The browser
+  // grants actual visible-tab capture only on a user's action.
+  const deliver = async (stale = false) => worker.evaluate(async ({ hit, stale }) => {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    const documentId = await chrome.tabs.sendMessage(tab.id, { type: 'qr:identify' }, { frameId: 0 });
+    if (!documentId) throw new Error('no receiving document');
+    await chrome.tabs.sendMessage(tab.id, {
+      type: 'qr:viewport', documentId: stale ? 'previous document' : documentId, hits: [hit],
+    }, { frameId: 0 });
+  }, { hit, stale });
+  await deliver();
+  assert.deepEqual((await ui.cards()).map(c => c.host), [automatic.host]);
+  await page.keyboard.press('Escape');
+  await ui.waitForLinks([]);
+  await deliver(true);
+  assert.deepEqual(await ui.cards(), []);
+  await deliver();
+  await ui.waitForLinks([A]);
+});
+
+test('equal URLs at separate positions each get their own link', async t => {
+  const { ui } = await fixture(t, img(a) + '<div style="height:100px"></div>' + img(a));
+  const [one, two] = await ui.waitForLinks([A, A]);
+  assert.notEqual(one.host, two.host);
+  assert.ok(!overlaps(await ui.rect(one.host), await ui.rect(two.host)));
 });
 
 test('CSS hover, including the gap after leaving a trigger, no duplicates, Esc and reappear', async t => {

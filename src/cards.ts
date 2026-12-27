@@ -87,6 +87,14 @@ function anchorFor(rect: DOMRectReadOnly, hit: Hit) {
   return hit.width > 0.56 && hit.height > 0.56 ? rect : boxFor(hit, rect);
 }
 
+// A screenshot reports the printed code, while an image anchor may include a
+// wide white border. Compare their centers without merging nearby copies.
+function centersMatch(a: DOMRectReadOnly, b: DOMRectReadOnly) {
+  const dx = Math.abs(a.x + a.width / 2 - (b.x + b.width / 2));
+  const dy = Math.abs(a.y + a.height / 2 - (b.y + b.height / 2));
+  return dx < Math.min(a.width, b.width) / 3 && dy < Math.min(a.height, b.height) / 3;
+}
+
 export function show(target: Element | null, hits: Hit[]) {
   if (target && dismissed.has(target)) return;
   const rect = target ? bounds(target) : new DOMRect(0, 0, innerWidth, innerHeight);
@@ -103,6 +111,7 @@ export function show(target: Element | null, hits: Hit[]) {
     const existing = [...cards].find(i => i.hit.url === hit.url && (
       (target && i.target === target && Math.abs(i.hit.x - hit.x) < 0.02 && Math.abs(i.hit.y - hit.y) < 0.02)
       || sameSpot(i)
+      || (Boolean(target) !== Boolean(i.target) && centersMatch(i.anchor, anchor))
     ));
     if (existing) {
       if (target && existing.target !== target) {
