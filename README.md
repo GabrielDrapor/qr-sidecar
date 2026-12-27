@@ -2,9 +2,9 @@
 
 **Open QR links without reaching for your phone.** QR Sidecar puts a clickable address and a Copy button beside QR codes on web pages. It also works with codes that appear when you hover over a button.
 
-![A QR code revealed on hover with its address displayed in a card to the right](store/en/02-hover.png)
+![A QR code revealed on hover with its address displayed in a card to the right](https://cdn.jsdelivr.net/gh/GabrielDrapor/qr-sidecar@0f76b1219ed6c2a9d425ed4a754a14635fd228b2/store/en/02-hover.png)
 
-[Try the sample QR code](https://raw.githubusercontent.com/GabrielDrapor/qr-sidecar/main/assets/example-qr.png) · [Privacy policy](PRIVACY.md) · [Report an issue](https://github.com/GabrielDrapor/qr-sidecar/issues)
+[Try the sample QR code](https://cdn.jsdelivr.net/gh/GabrielDrapor/qr-sidecar@0f76b1219ed6c2a9d425ed4a754a14635fd228b2/assets/example-qr.png) · [Privacy policy](PRIVACY.md) · [Report an issue](https://github.com/GabrielDrapor/qr-sidecar/issues)
 
 ## Using QR Sidecar
 
