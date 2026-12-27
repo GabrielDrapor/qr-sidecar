@@ -1,0 +1,26 @@
+{
+  "name": "qr-sidecar",
+  "version": "1.0.1",
+  "description": "A Chrome extension that puts an openable, copyable link next to a QR code, including codes revealed on hover.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "npm run check && node scripts/build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "package": "npm run build && node scripts/package.mjs",
+    "store:assets": "npm run build && node scripts/store-assets.mjs",
+    "icons": "node scripts/icons.mjs"
+  },
+  "dependencies": {
+    "jsqr": "1.4.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.3.10",
+    "esbuild": "0.28.2",
+    "playwright": "1.58.2",
+    "pngjs": "5.0.0",
+    "qrcode": "1.5.4",
+    "typescript": "5.9.3"
+  }
+}

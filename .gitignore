@@ -1,0 +1,15 @@
+node_modules/
+.test-profile/
+.DS_Store
+test-output/
+evidence/
+test/live.mjs
+extension/
+*.zip
+.env
+.env.*
+*.pem
+*.key
+*.crx
+*.log
+store/submission/

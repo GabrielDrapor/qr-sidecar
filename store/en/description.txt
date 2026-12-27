@@ -1,0 +1,9 @@
+Open a QR code on your computer without picking up your phone. QR Sidecar automatically checks visible images on web pages and places the destination beside each supported QR code. Decoding happens on your device.
+
+• Check the domain before you click. Open the address in a new tab or copy the full URL, including its query parameters and fragment.
+• Hover over a button that reveals a code. When you move away, the link stays available long enough to reach it, even if the page hides the code.
+• Scroll through a page or wait for a new code to load. The card follows the code as the page changes. Press Esc to dismiss it.
+
+If an image is protected by browser restrictions, keep the code visible and press Option + Shift + Q on Mac or Alt + Shift + Q on Windows and Linux. You can also click the toolbar icon. Only this manual action captures the visible area of the current tab for local scanning.
+
+QR Sidecar works with HTTP and HTTPS links in images, canvases, inline SVGs and common background images. It does not automatically visit a destination. It has no analytics or saved scan history. Some images may be loaded again from their original host. Page content and screenshots are never uploaded to a QR decoding service.

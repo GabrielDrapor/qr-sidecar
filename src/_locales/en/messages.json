@@ -1,0 +1,44 @@
+{
+  "description": {
+    "message": "Turn QR codes on web pages into links you can open or copy, even when the code appears on hover. Decoding happens on your device."
+  },
+  "scanTitle": {
+    "message": "QR Sidecar — Scan the visible area"
+  },
+  "heading": {
+    "message": "QR code link"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copyTitle": {
+    "message": "Copy full link"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "failed": {
+    "message": "Copy failed"
+  },
+  "closeTitle": {
+    "message": "Close (Esc)"
+  },
+  "closeLabel": {
+    "message": "Close QR code link"
+  },
+  "open": {
+    "message": "Open $URL$ in a new tab",
+    "placeholders": {
+      "url": {
+        "content": "$1",
+        "example": "https://example.org/"
+      }
+    }
+  },
+  "empty": {
+    "message": "No QR links found in the visible area"
+  },
+  "failure": {
+    "message": "Scan unavailable. Try again in a moment."
+  }
+}
